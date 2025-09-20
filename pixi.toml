@@ -1,0 +1,10 @@
+[workspace]
+authors = ["Peter Van Sandt <peter.vansandt@gmail.com>"]
+channels = ["conda-forge"]
+name = "TangleTycoon"
+platforms = ["osx-64"]
+version = "0.1.0"
+
+[tasks]
+
+[dependencies]
