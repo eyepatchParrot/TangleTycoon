@@ -20,6 +20,9 @@ We will use examples of doing reflection with libclang to demonstrate this.
 - interface godbolt.org/z/7jv9aj8Mh 32:11
 - C++ from Python: 1:08:40
 
+Note that in embed splice, I found that it wasn't handling int vs double correctly.
+Technically, arrays should map to tuple, not to vector
+
 ## Larger examples:
 - autodifferentiation
 - Alan Gray C# wrappers for C++ objects
