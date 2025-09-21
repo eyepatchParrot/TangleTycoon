@@ -18,10 +18,12 @@ run: all
 
 all: $(TARGET)
 
-$(TARGET): embed-splice/codegen.cc
+$(TARGET): embed-splice/codegen.cc build/embed-splice/parse_json.hh
 	mkdir -p $(@D)
 	$(CXX) $(CXXFLAGS) $< -o $@ $(LDFLAGS)
 
+build/embed-splice/parse_json.hh: embed-splice/test.json embed-splice/codegen.py
+	python embed-splice/codegen.py < $< | clang-format > $@
 
 # Clean the build artifacts
 clean:
