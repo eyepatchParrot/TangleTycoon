@@ -90,6 +90,7 @@ def parse_json(json_file, name="parsed_json"):
     return textwrap.dedent(f"""
     #ifndef {header_guard}
     #define {header_guard}
+    #include <string>
     consteval auto {name}() {{ using T = {type_definition}; return T{initializer}; }}
     #endif
     """).strip()

@@ -10,20 +10,26 @@ LDFLAGS := -isysroot $(SDKROOT) -lc++
 
 # Build directory
 BUILD_DIR := build
-TARGET := $(BUILD_DIR)/embed-splice/codegen
+
+# Codegen example
+CODEGEN_SRC_DIR := embed-splice/codegen
+CODEGEN_BUILD_DIR := $(BUILD_DIR)/embed-splice/codegen
+CODEGEN_TARGET := $(CODEGEN_BUILD_DIR)/codegen
+GENERATED_HEADER := $(CODEGEN_BUILD_DIR)/generated.hh
 
 # Default target
-run: all
-	./$(TARGET)
+run: $(CODEGEN_TARGET)
+	./$(CODEGEN_TARGET)
 
-all: $(TARGET)
+all: $(CODEGEN_TARGET)
 
-$(TARGET): embed-splice/codegen.cc build/embed-splice/parse_json.hh
+$(CODEGEN_TARGET): $(CODEGEN_SRC_DIR)/codegen.cc $(GENERATED_HEADER)
 	mkdir -p $(@D)
-	$(CXX) $(CXXFLAGS) $< -o $@ $(LDFLAGS)
+	$(CXX) $(CXXFLAGS) -I$(CODEGEN_BUILD_DIR) $< -o $@ $(LDFLAGS)
 
-build/embed-splice/parse_json.hh: embed-splice/test.json embed-splice/codegen.py
-	python embed-splice/codegen.py parse_json < $< | clang-format > $@
+$(GENERATED_HEADER): $(CODEGEN_SRC_DIR)/codegen.py $(CODEGEN_SRC_DIR)/test.json
+	mkdir -p $(@D)
+	python $(CODEGEN_SRC_DIR)/codegen.py parsed_json < $(CODEGEN_SRC_DIR)/test.json | clang-format > $@
 
 # Clean the build artifacts
 clean:

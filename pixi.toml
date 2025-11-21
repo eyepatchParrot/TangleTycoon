@@ -6,6 +6,8 @@ platforms = ["osx-64"]
 version = "0.1.0"
 
 [tasks]
+clean = "make clean"
+run = "make run"
 
 
 [dependencies]
