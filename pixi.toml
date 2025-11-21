@@ -9,12 +9,9 @@ version = "0.1.0"
 clean = "make clean"
 run = "make run"
 
-
 [dependencies]
 clangxx_osx-64 = ">=21.1,<22"
 cxx-compiler = "*"
 libclang = ">=21.1,<22"
-doctest = ">=2.4.12,<3"
-black = ">=25.1.0,<26"
 clang-format = ">=21.1.0,<22"
 tangletycoon = ">=1.0.0,<2"

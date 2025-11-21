@@ -25,8 +25,8 @@ This example includes two parallel paths: `embed-splice/reflection` and `embed-s
 The project is built and run using `pixi` commands.
 
 ```bash
-pixi run clean
-pixi run run
+make clean
+make run
 ```
 
 ## Development Conventions
