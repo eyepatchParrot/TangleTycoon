@@ -1,6 +1,6 @@
 [workspace]
 authors = ["Peter Van Sandt <peter.vansandt@gmail.com>"]
-channels = ["conda-forge"]
+channels = ["conda-forge", "file:///Users/pv/Documents/src/TangleTycoon/output"]
 name = "TangleTycoon"
 platforms = ["osx-64"]
 version = "0.1.0"
@@ -17,3 +17,4 @@ libclang = ">=21.1,<22"
 doctest = ">=2.4.12,<3"
 black = ">=25.1.0,<26"
 clang-format = ">=21.1.0,<22"
+tangletycoon = ">=1.0.0,<2"
