@@ -1,1 +1,2 @@
 require-module tangle-tycoon
+set-option global makecmd 'pixi run make'

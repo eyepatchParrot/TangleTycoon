@@ -23,7 +23,7 @@ $(TARGET): embed-splice/codegen.cc build/embed-splice/parse_json.hh
 	$(CXX) $(CXXFLAGS) $< -o $@ $(LDFLAGS)
 
 build/embed-splice/parse_json.hh: embed-splice/test.json embed-splice/codegen.py
-	python embed-splice/codegen.py < $< | clang-format > $@
+	python embed-splice/codegen.py parse_json < $< | clang-format > $@
 
 # Clean the build artifacts
 clean:

@@ -1,0 +1,4 @@
+{ 
+    "magic": "XYZZY", 
+    "inner": { "word": "PLUGH", "number": 1066 }
+}

@@ -1,5 +1,8 @@
 import json
 import sys
+import textwrap
+import io
+import doctest
 
 
 def _cpp_type_for(value):
@@ -36,17 +39,14 @@ def _generate_type(data):
 
 def _generate_initializer(data):
     if isinstance(data, dict):
-        # TODO rename variable
-        values = ','.join(_generate_initializer(value) for value in data.values())
-        # TODO simplify?
-        return f"{{ {values} }}"
+        member_initializers = ','.join(_generate_initializer(value) for value in data.values())
+        return f"{{ {member_initializers} }}"
     elif isinstance(data, list):
-        # TODO rename variable
-        values = ','.join(_generate_initializer(v) for v in data)
-        # TODO simplify?
-        return f"{{ {values} }}"
+        element_initializers = ','.join(_generate_initializer(v) for v in data)
+        return f"{{ {element_initializers} }}"
     elif isinstance(data, str):
-        # TODO explain why this is doing json.dumps
+        # Use json.dumps to ensure proper C++ string literal escaping,
+        # e.g., handling quotes and backslashes.
         return json.dumps(data)
     elif isinstance(data, bool):
         return "true" if data else "false"
@@ -56,39 +56,47 @@ def _generate_initializer(data):
         return str(data)
 
 
-def parse_json(json_file):
+def parse_json(json_file, name="parsed_json"):
     """
     Walk a json and each value that is a json primitive gets a type.
     json arrays are mapped to vectors and json dictionaries are mapped to anonymous structs
 
-    TODO write this as a docstring test
-    <example_input>
-    {
-        "magic": "XYZZY",
-        "inner": { "word": "PLUGH", "number": 1066 }
-    }
-    </example_input>
-    <example_output>
-    using T = struct {
-        std::string magic;
-        struct {
-            std::string word;
-            int         number;
-        } inner;
-    };
-    return T{"XYZZY", {"PLUGH", 1066}};
-    </example_output>
+    >>> import io
+    >>> json_input = io.StringIO('''\
+    ... {
+    ...     "magic": "XYZZY",
+    ...     "inner": { "word": "PLUGH", "number": 1066 }
+    ... }
+    ... ''')
+    >>> result = parse_json(json_input, "test_json")
+    >>> print(result)
+    #ifndef EMBED_SPLICE_TEST_JSON_HH
+    #define EMBED_SPLICE_TEST_JSON_HH
+    consteval auto test_json() { using T = struct {
+    std::string magic;
+    struct {
+    std::string word;
+    int number;
+    } inner;
+    }; return T{ "XYZZY", { "PLUGH", 1066 } }; }
+    #endif
     """
     data = json.load(json_file)
     type_definition = _generate_type(data)
     initializer = _generate_initializer(data)
-    # TODO determinstically generate a header
-    return f"""
-    #ifndef TODO_UNIQUE_DETERMINISTIC_HEADER
-    #define TODO_UNIQUE_DETERMINISTIC_HEADER
-    consteval auto parsed_json() {{ using T = {type_definition}; return T{initializer}; }}
+    header_guard = f"EMBED_SPLICE_{name.upper()}_HH"
+    # The output of this is piped into clang-format, so we don't need to worry
+    # about formatting here.
+    return textwrap.dedent(f"""
+    #ifndef {header_guard}
+    #define {header_guard}
+    consteval auto {name}() {{ using T = {type_definition}; return T{initializer}; }}
     #endif
-    """
+    """).strip()
 
 if __name__ == "__main__":
-    print(parse_json(sys.stdin))
+    if len(sys.argv) > 1 and sys.argv[1] == '--test':
+        doctest.testmod()
+    else:
+        name = sys.argv[1] if len(sys.argv) > 1 else "parsed_json"
+        print(parse_json(sys.stdin, name))
