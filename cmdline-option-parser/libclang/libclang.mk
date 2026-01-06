@@ -8,7 +8,7 @@ $(CMDLINE_LIBCLANG_OUT)/main: $(CMDLINE_LIBCLANG_OUT)/main.cc $(CMDLINE_LIBCLANG
 	$(CXX) $(CXXFLAGS) -I$(BUILD_DIR) $< -o $@ $(LDFLAGS)
 
 $(CMDLINE_LIBCLANG_OUT)/generated.hh: $(CMDLINE_LIBCLANG_OUT)/opts.hh $(CMDLINE_LIBCLANG_OUT)/gen_parser.py | $(CMDLINE_LIBCLANG_OUT)
-	cd $(BUILD_DIR) && python $(CMDLINE_LIBCLANG_PKG)/gen_parser.py < $(CMDLINE_LIBCLANG_PKG)/opts.hh > $(CMDLINE_LIBCLANG_PKG)/generated.hh
+	cd $(BUILD_DIR) && python $(CMDLINE_LIBCLANG_PKG)/gen_parser.py $(CMDLINE_LIBCLANG_PKG)/opts.hh > $(CMDLINE_LIBCLANG_PKG)/generated.hh
 	clang-format -i $@
 
 $(CMDLINE_LIBCLANG_OUT)/gen_parser.py $(CMDLINE_LIBCLANG_OUT)/main.cc $(CMDLINE_LIBCLANG_OUT)/opts.hh &: $(CMDLINE_LIBCLANG_PKG)/libclang.md | $(CMDLINE_LIBCLANG_OUT)
