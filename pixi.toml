@@ -1,6 +1,6 @@
 [workspace]
 authors = ["Peter Van Sandt <peter.vansandt@gmail.com>"]
-channels = ["conda-forge", "file:///Users/pv/Documents/src/TangleTycoon/output"]
+channels = ["conda-forge", "https://raw.githubusercontent.com/eyepatchParrot/conda_stitch/bld"]
 name = "TangleTycoon"
 platforms = ["osx-64"]
 version = "0.1.0"
